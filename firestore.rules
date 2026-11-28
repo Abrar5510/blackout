@@ -1,0 +1,30 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+    function signedIn() { return request.auth != null; }
+    // Coordinators are listed by uid in coordinators/{uid}, added by hand in the console.
+    function coord() {
+      return signedIn() && exists(/databases/$(database)/documents/coordinators/$(request.auth.uid));
+    }
+    function changed() { return request.resource.data.diff(resource.data).affectedKeys(); }
+
+    match /reports/{id} {
+      // Survivor writes their own report; a relayer writes someone else's with relayedBy = self.
+      allow create: if signedIn() && (request.resource.data.ownerUid == request.auth.uid
+                                   || request.resource.data.get('relayedBy', null) == request.auth.uid);
+      allow read: if coord() || (signedIn() && resource.data.ownerUid == request.auth.uid);
+      allow update: if
+        // owner re-syncs after a QR relay: may not touch coordinator fields
+        (signedIn() && resource.data.ownerUid == request.auth.uid
+            && !changed().hasAny(['status', 'incidentId', 'relayedBy', 'ownerUid']))
+        // a relayer scanning the same QR twice: harmless rewrite of the same content
+        || (signedIn() && resource.data.get('relayedBy', null) == request.auth.uid
+            && !changed().hasAny(['status', 'incidentId', 'relayedBy', 'ownerUid']))
+        // coordinators move status and link incidents, nothing else
+        || (coord() && changed().hasOnly(['status', 'incidentId']));
+    }
+    match /incidents/{id} { allow read, write: if coord(); }
+    match /briefs/{id}    { allow read, write: if coord(); }
+    match /coordinators/{uid} { allow read: if signedIn() && request.auth.uid == uid; }
+  }
+}

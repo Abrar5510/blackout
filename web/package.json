@@ -1,0 +1,21 @@
+{
+  "name": "blackout-console",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "vite",
+    "build": "tsc --noEmit && vite build",
+    "test": "node --test src/cluster.test.ts",
+    "test:rules": "cd .. && firebase emulators:exec --only firestore --project demo-blackout \"node --test web/src/rules.test.ts\""
+  },
+  "dependencies": {
+    "firebase": "^13.4.0",
+    "leaflet": "^1.9.4"
+  },
+  "devDependencies": {
+    "@firebase/rules-unit-testing": "^6.0.0",
+    "@types/leaflet": "^1.9.23",
+    "typescript": "^7.0.2",
+    "vite": "^8.4.0"
+  }
+}
