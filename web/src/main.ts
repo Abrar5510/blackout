@@ -36,6 +36,8 @@ interface Incident {
 }
 
 let reports: Report[] = [];
+// The phone sends 0,0 with accuracy 9999 m when it had no GPS fix: never plot or cluster those by position.
+const hasFix = (r: Report) => r.location.accuracyM < 9999;
 let incidents: Incident[] = [];
 
 // ---------- connectivity pill ----------
@@ -87,7 +89,7 @@ function color(r: Report) {
 
 function render() {
   reportLayer.clearLayers();
-  for (const r of reports) {
+  for (const r of reports.filter(hasFix)) {
     L.circleMarker([r.location.lat, r.location.lng], { radius: 7, color: color(r), fillOpacity: 0.8 })
       .bindPopup(
         `<b>${esc(r.sos ?? r.note)}</b><br>${esc(r.note)}<br>` +
@@ -98,13 +100,15 @@ function render() {
   }
   incidentLayer.clearLayers();
   const open = incidents.filter((i) => i.status !== "resolved");
-  for (const i of open) {
+  for (const i of open.filter((i) => i.centroid.lat || i.centroid.lng)) {
     L.circleMarker([i.centroid.lat, i.centroid.lng], { radius: 18, color: "#fff", weight: 2, fillOpacity: 0 })
       .bindTooltip(`P${i.priority} ${i.title}`, { permanent: true, direction: "right" })
       .addTo(incidentLayer);
   }
 
-  $("reportCount").textContent = `(${reports.length}, ${reports.filter((r) => !r.incidentId).length} unmerged)`;
+  const noGps = reports.filter((r) => !hasFix(r)).length;
+  $("reportCount").textContent = `(${reports.length}, ${reports.filter((r) => !r.incidentId).length} unmerged` +
+    (noGps ? `, ${noGps} without GPS` : "") + ")";
   const sorted = [...incidents].sort((a, b) =>
     Number(a.status === "resolved") - Number(b.status === "resolved") || a.priority - b.priority || b.peopleEstimate - a.peopleEstimate);
   $("incidents").innerHTML = sorted.map((i) => `
@@ -142,7 +146,8 @@ async function merge() {
     await configReady;
     // Step 1, plain code: group by distance/time so each prompt only sees candidate duplicates.
     const pts = open.map((r) => ({ ...r, lat: r.location.lat, lng: r.location.lng }));
-    const groups = cluster(pts, conf.radiusM(), conf.windowMin());
+    // No-GPS reports can't be matched by distance, so each stays its own group (the model still ranks it).
+    const groups = [...cluster(pts.filter(hasFix), conf.radiusM(), conf.windowMin()), ...pts.filter((r) => !hasFix(r)).map((r) => [r])];
     const batch = writeBatch(db);
     const written = new Set<string>();
     let made = 0, fellBack = 0;
@@ -253,13 +258,14 @@ function start(uid: string) {
   let settle: ReturnType<typeof setTimeout> | undefined;
   onSnapshot(collection(db, "reports"), (snap) => {
     reports = snap.docs.map((d) => ({ id: d.id, ...d.data() }) as Report).filter((r) => r.location);
+    const fixed = reports.filter(hasFix);
     render();
     // Reports arrive in bursts (phones re-syncing after an outage): let the burst settle, then fit the map
     // once and merge on its own when 5+ reports are unmerged, so one burst isn't split across merges.
     clearTimeout(settle);
     settle = setTimeout(() => {
-      if (!fitted && reports.length) {
-        map.fitBounds(L.latLngBounds(reports.map((r) => [r.location.lat, r.location.lng] as [number, number])).pad(0.3));
+      if (!fitted && fixed.length) {
+        map.fitBounds(L.latLngBounds(fixed.map((r) => [r.location.lat, r.location.lng] as [number, number])).pad(0.3));
         fitted = true;
       }
       if (navigator.onLine && reports.filter((r) => !r.incidentId && r.status !== "resolved").length >= 5) merge();
