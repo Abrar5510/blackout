@@ -1,0 +1,48 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Blackout Console</title>
+    <link rel="stylesheet" href="/src/style.css" />
+  </head>
+  <body>
+    <header>
+      <strong>BLACKOUT CONSOLE</strong>
+      <span id="net" class="pill"></span>
+      <span id="who"></span>
+      <button id="signout" hidden>Sign out</button>
+    </header>
+
+    <section id="login" hidden>
+      <h1>Coordinator sign-in</h1>
+      <button id="google">Sign in with Google</button>
+      <form id="pw">
+        <input id="email" type="email" placeholder="Email" autocomplete="username" required />
+        <input id="password" type="password" placeholder="Password" autocomplete="current-password" required />
+        <button>Sign in</button>
+      </form>
+      <p id="loginMsg" role="alert"></p>
+    </section>
+
+    <main id="console" hidden>
+      <div id="map" aria-label="Map of reports and incidents"></div>
+      <aside>
+        <div class="row">
+          <button id="merge">Merge reports (cloud)</button>
+          <button id="briefBtn">Situation brief</button>
+          <button id="seed" hidden>Seed demo reports</button>
+        </div>
+        <p id="status" role="status"></p>
+        <section id="briefBox" hidden>
+          <h2>Situation brief <span id="briefBadge" class="pill"></span></h2>
+          <p id="brief"></p>
+        </section>
+        <h2>Incidents</h2>
+        <ol id="incidents"></ol>
+        <h2>Reports <span id="reportCount"></span></h2>
+      </aside>
+    </main>
+    <script type="module" src="/src/main.ts"></script>
+  </body>
+</html>

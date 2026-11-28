@@ -16,3 +16,4 @@ web/dist/
 .firebase/
 *.log
 .DS_Store
+.claude/
