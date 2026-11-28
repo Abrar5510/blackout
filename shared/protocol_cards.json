@@ -1,0 +1,118 @@
+{
+  "version": 1,
+  "disclaimer": "General first-aid information, not a substitute for emergency services. Call your local emergency number first if you can.",
+  "cards": [
+    {
+      "id": "bleeding_severe",
+      "title": "Severe bleeding",
+      "steps": [
+        "Protect yourself: use gloves or a plastic bag over your hand if you have one.",
+        "Press firmly and directly on the wound with a clean cloth or your hand.",
+        "Keep pressing without stopping. If blood soaks through, add more cloth on top; do not lift the first layer.",
+        "If bleeding from an arm or leg will not stop and you are trained, apply a tourniquet above the wound.",
+        "Keep the person lying down and warm. Watch for signs of shock."
+      ],
+      "do_not": ["Do not remove objects stuck in the wound; press around them.", "Do not keep lifting the cloth to check."],
+      "source": "Paraphrased from IFRC International First Aid, Resuscitation and Education Guidelines (2020)",
+      "locale": "en"
+    },
+    {
+      "id": "not_breathing",
+      "title": "Not breathing: CPR",
+      "steps": [
+        "Check the scene is safe, then tap the person and shout. Look for normal breathing for up to 10 seconds.",
+        "If they are not breathing normally, call for help and send someone for a defibrillator (AED) if one exists.",
+        "Push hard and fast in the centre of the chest: about 5 cm deep, 100 to 120 pushes a minute.",
+        "If trained, give 2 rescue breaths after every 30 pushes. If not, keep pushing without stopping.",
+        "Continue until help takes over, an AED tells you to stop, or the person starts breathing normally."
+      ],
+      "do_not": ["Do not stop pushes for more than a few seconds.", "Do not wait to be sure; start if in doubt."],
+      "source": "Paraphrased from IFRC International First Aid, Resuscitation and Education Guidelines (2020)",
+      "locale": "en"
+    },
+    {
+      "id": "shock",
+      "title": "Shock",
+      "steps": [
+        "Signs: pale, cold, clammy skin; fast weak pulse; fast breathing; confusion or drowsiness.",
+        "Treat the cause first, for example stop any bleeding.",
+        "Lay the person down. If there is no leg or back injury, raise their legs slightly.",
+        "Keep them warm with a blanket or clothing, including underneath them.",
+        "Reassure them and keep checking their breathing."
+      ],
+      "do_not": ["Do not give food or drink.", "Do not leave the person alone."],
+      "source": "Paraphrased from IFRC International First Aid, Resuscitation and Education Guidelines (2020)",
+      "locale": "en"
+    },
+    {
+      "id": "burns",
+      "title": "Burns",
+      "steps": [
+        "Move away from the source of heat. Stop, drop and roll if clothing is on fire.",
+        "Cool the burn under cool or lukewarm clean running water for at least 20 minutes.",
+        "Remove rings, watches and loose clothing near the burn unless stuck to the skin.",
+        "Cover loosely with cling film or a clean, non-fluffy cloth.",
+        "Keep the rest of the person warm."
+      ],
+      "do_not": ["Do not use ice, butter, oil or creams.", "Do not burst blisters.", "Do not pull off clothing stuck to the burn."],
+      "source": "Paraphrased from IFRC International First Aid, Resuscitation and Education Guidelines (2020)",
+      "locale": "en"
+    },
+    {
+      "id": "fracture",
+      "title": "Broken bone",
+      "steps": [
+        "Keep the injured part still in the position you found it.",
+        "Support it with padding, rolled clothing or your hands.",
+        "If you must move the person, splint the limb to something rigid, including the joints above and below.",
+        "Cover any open wound with a clean cloth and press gently around (not on) a protruding bone.",
+        "Watch for signs of shock."
+      ],
+      "do_not": ["Do not try to straighten the bone.", "Do not move someone with a suspected neck or back injury unless they are in danger."],
+      "source": "Paraphrased from IFRC International First Aid, Resuscitation and Education Guidelines (2020)",
+      "locale": "en"
+    },
+    {
+      "id": "trapped_crush",
+      "title": "Trapped or crushed",
+      "steps": [
+        "Only approach if the structure looks stable. Do not enter a damaged building alone.",
+        "Talk to the person, reassure them and tell them help is coming.",
+        "If you are the one trapped: cover your mouth with cloth, tap on a pipe or wall, or use a whistle. Shout only as a last resort to save energy and avoid breathing dust.",
+        "Treat bleeding you can reach. Keep the person warm.",
+        "Report the exact location, number of people trapped and hazards to responders."
+      ],
+      "do_not": ["Do not light matches or lighters.", "Do not try to lift heavy debris alone."],
+      "source": "Paraphrased from IFRC First Aid Guidelines (2020) and Ready.gov earthquake safety guidance (FEMA)",
+      "locale": "en"
+    },
+    {
+      "id": "gas_leak",
+      "title": "Gas smell",
+      "steps": [
+        "Leave the building immediately and get everyone out.",
+        "If it is safe and you know how, turn off the gas at the outside meter or main valve.",
+        "Leave doors open behind you to let gas escape.",
+        "Move well away, upwind, and warn others nearby.",
+        "Report the gas leak in your SOS so responders know."
+      ],
+      "do_not": ["Do not use light switches, phones, lighters or anything that may spark inside.", "Do not go back inside until officials say it is safe."],
+      "source": "Paraphrased from Ready.gov earthquake and utility shut-off guidance (FEMA)",
+      "locale": "en"
+    },
+    {
+      "id": "smoke_fire",
+      "title": "Fire and smoke",
+      "steps": [
+        "Get out and stay out. Warn others as you go.",
+        "Stay low under the smoke and cover your nose and mouth with cloth.",
+        "Feel doors with the back of your hand before opening; if hot, use another way out.",
+        "If you cannot get out, close the door, seal gaps with cloth and signal from a window.",
+        "Cool any burns with clean water and watch anyone who breathed smoke for breathing trouble."
+      ],
+      "do_not": ["Do not use lifts.", "Do not go back inside for belongings."],
+      "source": "Paraphrased from Ready.gov home fire guidance (FEMA) and IFRC First Aid Guidelines (2020)",
+      "locale": "en"
+    }
+  ]
+}
