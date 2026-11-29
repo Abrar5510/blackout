@@ -92,7 +92,7 @@ fun Badge(source: Source?) {
         Source.RULES -> "Offline rules" to Color(0xFF616161)
     }
     Text(
-        label + if (Ai.powerSaver && source == Source.ON_DEVICE) " · Power-saver AI on" else "",
+        label + if (Ai.fast && source == Source.ON_DEVICE) " · Power-saver AI on" else "",
         Modifier.background(color, RoundedCornerShape(50)).padding(horizontal = 12.dp, vertical = 4.dp),
         color = Color.White, fontWeight = FontWeight.Bold,
     )
@@ -146,7 +146,7 @@ fun HomeScreen(onHelp: () -> Unit, onChat: () -> Unit, onRelay: () -> Unit) {
         H(if (ready) "✅ Ready for blackout" else "Get ready before a disaster")
         P(
             "On-device AI: " + when (status) {
-                OnDeviceModelStatus.AVAILABLE -> "available"
+                OnDeviceModelStatus.AVAILABLE -> "available" + if (Ai.stable) " (Gemini Nano)" else " (Gemini Nano 4 preview)"
                 OnDeviceModelStatus.DOWNLOADING -> "downloading $progress"
                 OnDeviceModelStatus.DOWNLOADABLE -> "not downloaded"
                 else -> "unsupported on this phone (offline triage uses fixed rules)"

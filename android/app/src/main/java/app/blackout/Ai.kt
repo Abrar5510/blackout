@@ -9,6 +9,7 @@ import com.google.firebase.ai.InferenceMode
 import com.google.firebase.ai.InferenceSource
 import com.google.firebase.ai.OnDeviceConfig
 import com.google.firebase.ai.OnDeviceModelOption
+import com.google.firebase.ai.OnDeviceModelStatus
 import com.google.firebase.ai.ai
 import com.google.firebase.ai.type.GenerativeBackend
 import com.google.firebase.ai.type.content
@@ -33,16 +34,26 @@ object Ai {
     var powerSaver = false
         private set
 
-    private val ai by lazy { Firebase.ai(backend = GenerativeBackend.googleAI()) }
-    private val models = mutableMapOf<Pair<InferenceMode, Boolean>, GenerativeModel>()
+    /** True when the phone has no Nano 4 preview and we use its regular (stable) Gemini Nano instead. */
+    var stable = false
+        private set
 
-    private fun model(mode: InferenceMode): GenerativeModel = models.getOrPut(mode to powerSaver) {
+    /** Power-saver only applies to Nano 4 (there is no stable Fast variant). */
+    val fast get() = powerSaver && !stable
+
+    private val ai by lazy { Firebase.ai(backend = GenerativeBackend.googleAI()) }
+    private val models = mutableMapOf<Pair<InferenceMode, OnDeviceModelOption>, GenerativeModel>()
+
+    private fun option() = when {
+        stable -> OnDeviceModelOption.STABLE
+        powerSaver -> OnDeviceModelOption.PREVIEW_FAST
+        else -> OnDeviceModelOption.PREVIEW
+    }
+
+    private fun model(mode: InferenceMode): GenerativeModel = models.getOrPut(mode to option()) {
         ai.generativeModel(
             modelName = Config.cloudModel, // required for PREFER_* modes; harmless for ONLY_ON_DEVICE
-            onDeviceConfig = OnDeviceConfig(
-                mode = mode,
-                modelOption = if (powerSaver) OnDeviceModelOption.PREVIEW_FAST else OnDeviceModelOption.PREVIEW,
-            ),
+            onDeviceConfig = OnDeviceConfig(mode = mode, modelOption = option()),
         )
     }
 
@@ -66,8 +77,16 @@ object Ai {
         return AiResult(r.text, if (r.inferenceSource == InferenceSource.ON_DEVICE) Source.ON_DEVICE else Source.IN_CLOUD)
     }
 
-    /** On-device model status for the readiness screen (null = SDK has no on-device extension). */
-    suspend fun onDeviceStatus() = triage.onDeviceExtension?.checkStatus()
+    /**
+     * On-device model status for the readiness screen (null = SDK has no on-device extension).
+     * Tries the Nano 4 preview first; phones without it (e.g. Galaxy S24 series) fall back to stable Gemini Nano.
+     */
+    suspend fun onDeviceStatus(): OnDeviceModelStatus? {
+        val s = triage.onDeviceExtension?.checkStatus()
+        if (s != OnDeviceModelStatus.UNAVAILABLE || stable) return s
+        stable = true
+        return triage.onDeviceExtension?.checkStatus()
+    }
 
     fun download() = triage.onDeviceExtension?.download()
 }

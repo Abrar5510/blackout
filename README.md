@@ -164,7 +164,7 @@ All of these run in [CI](.github/workflows/ci.yml) on every push.
 7. Check the models page and use a cloud model marked "billing not required" (default `gemini-3.8-flash`; change it with `cloud_model_name`).
 
 ### 2. Android app
-1. Phone: a Gemini Nano 4-capable device (Pixel 10/11, Galaxy S26+, …) enrolled in the **AICore Developer Preview**. On other phones and emulators the app still works, with triage on the offline decision tree.
+1. Phone: best on a Gemini Nano 4-capable device (Pixel 10/11, Galaxy S26+, …) enrolled in the **AICore Developer Preview**. Phones with the regular Gemini Nano (e.g. Galaxy S24 series) use it automatically (`OnDeviceModelOption.STABLE`). On other phones and emulators the app still works, with triage on the offline decision tree.
 2. Download `google-services.json` from the Firebase console into `android/app/` (it is git-ignored).
 3. Open `android/` in Android Studio (or run `./gradlew installDebug` with JDK 21+) and run on the phone.
 4. On first run, copy the **App Check debug token** from logcat (`DebugAppCheckProvider`) into Firebase console > App Check > Manage debug tokens. Never commit it.
