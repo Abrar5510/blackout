@@ -160,7 +160,7 @@ All of these run in [CI](.github/workflows/ci.yml) on every push.
 3. **Authentication:** enable Anonymous, Google and Email/Password.
 4. **Firestore:** create a database, put your project ID in `.firebaserc`, and run `firebase deploy --only firestore:rules`.
 5. **Remote Config:** optional. Parameters `protocol_cards_json` (contents of `shared/protocol_cards.json`), `battery_fast_threshold` (25), `emergency_number` (112), `cloud_model_name`, `cluster_radius_m` (150), `cluster_window_min` (30). The apps ship with these defaults.
-6. **App Check:** Android uses the debug provider; Web uses reCAPTCHA v3 (create a v3 site key for your Hosting domain and `localhost`). Enforce App Check for AI Logic and Firestore.
+6. **App Check:** Android uses the debug provider; Web uses reCAPTCHA Enterprise / Fraud Defense (create a score-based site key for your Hosting domains and `localhost`, then register it under App Check > Fraud Defense). Enforce App Check for AI Logic and Firestore.
 7. Check the models page and use a cloud model marked "billing not required" (default `gemini-3.8-flash`; change it with `cloud_model_name`).
 
 ### 2. Android app
@@ -171,7 +171,7 @@ All of these run in [CI](.github/workflows/ci.yml) on every push.
 5. Open the app once **with network** (anonymous sign-in), tap **Download on-device model** if offered, allow location and add an emergency contact. The screen turns to **✅ Ready for blackout**.
 
 ### 3. Web console
-1. Fill `web/src/firebase-config.ts` with your web app config and reCAPTCHA v3 site key (both public by design).
+1. Fill `web/src/firebase-config.ts` with your web app config and reCAPTCHA site key (both public by design).
 2. `cd web && npm install && npm run dev`. On first load, register the App Check debug token printed in the browser console.
 3. Sign in, then create a Firestore document `coordinators/{your uid}` (the console shows your uid) to get access.
 4. On-device fallback for the brief: desktop Chrome 139+, enable **"Gemma 4 for Built-in AI"** in `chrome://flags`.

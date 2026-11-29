@@ -1,5 +1,5 @@
 import { initializeApp } from "firebase/app";
-import { initializeAppCheck, ReCaptchaV3Provider } from "firebase/app-check";
+import { initializeAppCheck, ReCaptchaEnterpriseProvider } from "firebase/app-check";
 import { getAI, getGenerativeModel, GoogleAIBackend, InferenceMode, InferenceSource, Schema, type GenerativeModel } from "firebase/ai";
 import { fetchAndActivate, getRemoteConfig, getValue } from "firebase/remote-config";
 import { firebaseConfig, recaptchaSiteKey } from "./firebase-config.ts";
@@ -11,7 +11,7 @@ export const app = initializeApp(emulator ? { ...firebaseConfig, projectId: "dem
 // App Check is required for AI Logic. Localhost uses a debug token (printed to the console on first
 // run: register it in Firebase console > App Check, never commit it). The hosted build uses reCAPTCHA v3.
 if (import.meta.env.DEV) (self as unknown as { FIREBASE_APPCHECK_DEBUG_TOKEN: boolean }).FIREBASE_APPCHECK_DEBUG_TOKEN = true;
-if (!emulator) initializeAppCheck(app, { provider: new ReCaptchaV3Provider(recaptchaSiteKey), isTokenAutoRefreshEnabled: true });
+if (!emulator) initializeAppCheck(app, { provider: new ReCaptchaEnterpriseProvider(recaptchaSiteKey), isTokenAutoRefreshEnabled: true });
 
 const rc = getRemoteConfig(app);
 rc.defaultConfig = { cloud_model_name: "gemini-3.8-flash", cluster_radius_m: 150, cluster_window_min: 30 };

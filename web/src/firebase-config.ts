@@ -9,5 +9,5 @@ export const firebaseConfig = {
   appId: "1:934033859491:web:9ff6beed6769e845e2f016",
 };
 
-// reCAPTCHA v3 *site* key (public) for App Check on the hosted console.
+// reCAPTCHA (Fraud Defense / Enterprise) *site* key (public) for App Check on the hosted console.
 export const recaptchaSiteKey = "6Le42DcuAAAAAIzKx3lnJ7k78MueXxsGUOzrF48o";
