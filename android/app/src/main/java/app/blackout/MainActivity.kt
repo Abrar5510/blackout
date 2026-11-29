@@ -5,7 +5,6 @@ import android.content.Intent
 import android.net.ConnectivityManager
 import android.net.Network
 import android.net.NetworkCapabilities
-import android.net.NetworkRequest
 import android.net.Uri
 import android.os.Bundle
 import androidx.activity.ComponentActivity
@@ -113,11 +112,15 @@ fun rememberOnline(): Boolean {
     fun now() = cm.getNetworkCapabilities(cm.activeNetwork)?.hasCapability(NetworkCapabilities.NET_CAPABILITY_VALIDATED) == true
     var online by remember { mutableStateOf(now()) }
     DisposableEffect(cm) {
+        // Track the default network and trust the callback's own data: re-querying activeNetwork inside
+        // onLost can still return the network being lost, which left the banner stuck on "Online".
         val cb = object : ConnectivityManager.NetworkCallback() {
-            override fun onCapabilitiesChanged(n: Network, c: NetworkCapabilities) { online = now() }
-            override fun onLost(n: Network) { online = now() }
+            override fun onCapabilitiesChanged(n: Network, c: NetworkCapabilities) {
+                online = c.hasCapability(NetworkCapabilities.NET_CAPABILITY_VALIDATED)
+            }
+            override fun onLost(n: Network) { online = false }
         }
-        cm.registerNetworkCallback(NetworkRequest.Builder().build(), cb)
+        cm.registerDefaultNetworkCallback(cb)
         onDispose { cm.unregisterNetworkCallback(cb) }
     }
     return online
