@@ -151,17 +151,17 @@ async function merge() {
     const batch = writeBatch(db);
     const written = new Set<string>();
     let made = 0, fellBack = 0;
+    // Step 2, cloud model, all groups in parallel; validate in code and never let a report go missing.
+    // If the cloud is unreachable (offline, quota, timeout), a group becomes one incident ranked by code.
+    setStatus(`Merging ${groups.length} group(s) in the cloud…`);
+    const cloud = await Promise.all(groups.map((g) => mergeGroup(JSON.stringify(g.map((r) => ({
+      id: r.id, minutes_ago: Math.round((Date.now() - r.createdAt) / 60_000), people: r.people, injured: r.injured,
+      critical: r.critical, trapped: r.trapped, hazards: r.hazards, needs: r.needs, note: r.note,
+      triage: r.triageSummary, photo_tags: r.photoTags,
+    })))).catch((e) => (console.warn("Cloud merge failed:", e), null))));
     for (const [n, g] of groups.entries()) {
-      setStatus(`Merging group ${n + 1}/${groups.length} in the cloud…`);
       const ids = new Set(g.map((r) => r.id));
-      const compact = g.map((r) => ({
-        id: r.id, minutes_ago: Math.round((Date.now() - r.createdAt) / 60_000), people: r.people, injured: r.injured,
-        critical: r.critical, trapped: r.trapped, hazards: r.hazards, needs: r.needs, note: r.note,
-        triage: r.triageSummary, photo_tags: r.photoTags,
-      }));
-      // Step 2, cloud model; validate in code and never let a report go missing.
-      // If the cloud is unreachable (offline, quota), the distance/time group becomes one incident ranked by code.
-      const fromCloud = await mergeGroup(JSON.stringify(compact)).catch((e) => (console.warn("Cloud merge failed:", e), null));
+      const fromCloud = cloud[n];
       if (!fromCloud) fellBack++;
       const merged: MergedIncident[] = (fromCloud ?? [fallbackGroup(g)])
         .map((m) => ({ ...m, report_ids: [...new Set(m.report_ids.filter((id) => ids.has(id)))] }))

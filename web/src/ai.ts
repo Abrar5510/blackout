@@ -9,7 +9,7 @@ export const emulator = import.meta.env.DEV && new URLSearchParams(location.sear
 export const app = initializeApp(emulator ? { ...firebaseConfig, projectId: "demo-blackout", apiKey: "demo" } : firebaseConfig);
 
 // App Check is required for AI Logic. Localhost uses a debug token (printed to the console on first
-// run: register it in Firebase console > App Check, never commit it). The hosted build uses reCAPTCHA v3.
+// run: register it in Firebase console > App Check, never commit it). The hosted build uses reCAPTCHA Enterprise.
 if (import.meta.env.DEV) (self as unknown as { FIREBASE_APPCHECK_DEBUG_TOKEN: boolean }).FIREBASE_APPCHECK_DEBUG_TOKEN = true;
 if (!emulator) initializeAppCheck(app, { provider: new ReCaptchaEnterpriseProvider(recaptchaSiteKey), isTokenAutoRefreshEnabled: true });
 
@@ -44,6 +44,9 @@ const mergeSchema = Schema.object({
   },
 });
 
+// An overloaded model can hang for minutes before a 503; give up sooner so the code fallback runs.
+const CLOUD_TIMEOUT_MS = 30_000;
+
 // Models are created lazily so the Remote Config model name is used once it has loaded.
 let merge: GenerativeModel | undefined, brief: GenerativeModel | undefined;
 
@@ -55,12 +58,12 @@ function mergeModel() {
       model: conf.model(),
       generationConfig: { responseMimeType: "application/json", responseSchema: mergeSchema },
     },
-  }));
+  }, { timeout: CLOUD_TIMEOUT_MS }));
 }
 
 /** F10: PREFER_IN_CLOUD. Falls back to Chrome's built-in model when the command post is offline. */
 function briefModel() {
-  return (brief ??= getGenerativeModel(ai, { mode: InferenceMode.PREFER_IN_CLOUD, inCloudParams: { model: conf.model() } }));
+  return (brief ??= getGenerativeModel(ai, { mode: InferenceMode.PREFER_IN_CLOUD, inCloudParams: { model: conf.model() } }, { timeout: CLOUD_TIMEOUT_MS }));
 }
 
 /** Retries free-tier 429/503s with exponential backoff (1 s, 2 s, 4 s). */
