@@ -29,7 +29,7 @@ object Config {
                 "protocol_cards_json" to cardsJson,
                 "battery_fast_threshold" to 25L,
                 "emergency_number" to "112",
-                "cloud_model_name" to "gemini-3.8-flash",
+                "cloud_model_name" to "gemini-3.5-flash",
             )
         )
         rc.fetchAndActivate() // no-op offline; cached values survive restarts

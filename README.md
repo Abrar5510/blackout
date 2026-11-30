@@ -161,7 +161,7 @@ All of these run in [CI](.github/workflows/ci.yml) on every push.
 4. **Firestore:** create a database, put your project ID in `.firebaserc`, and run `firebase deploy --only firestore:rules`.
 5. **Remote Config:** optional. Parameters `protocol_cards_json` (contents of `shared/protocol_cards.json`), `battery_fast_threshold` (25), `emergency_number` (112), `cloud_model_name`, `cluster_radius_m` (150), `cluster_window_min` (30). The apps ship with these defaults.
 6. **App Check:** Android uses the debug provider; Web uses reCAPTCHA Enterprise / Fraud Defense (create a score-based site key for your Hosting domains and `localhost`, then register it under App Check > Fraud Defense). Enforce App Check for AI Logic and Firestore.
-7. Check the models page and use a cloud model marked "billing not required" (default `gemini-3.8-flash`; change it with `cloud_model_name`).
+7. Check the models page and use a cloud model marked "billing not required" (default `gemini-3.5-flash`; change it with `cloud_model_name`).
 
 ### 2. Android app
 1. Phone: best on a Gemini Nano 4-capable device (Pixel 10/11, Galaxy S26+, …) enrolled in the **AICore Developer Preview**. Phones with the regular Gemini Nano (e.g. Galaxy S24 series) use it automatically (`OnDeviceModelOption.STABLE`). On other phones and emulators the app still works, with triage on the offline decision tree.

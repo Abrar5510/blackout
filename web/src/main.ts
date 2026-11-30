@@ -6,7 +6,7 @@ import {
 import {
   addDoc, collection, connectFirestoreEmulator, doc, getDoc, initializeFirestore, onSnapshot, persistentLocalCache, writeBatch,
 } from "firebase/firestore";
-import { app, emulator, configReady, conf, mergeGroup, situationBrief, type MergedIncident } from "./ai.ts";
+import { app, emulator, configReady, conf, mergeGroups, situationBrief, type MergedIncident } from "./ai.ts";
 import { cluster } from "./cluster.ts";
 import { seed, SEED_CENTER } from "./seed.ts";
 
@@ -151,17 +151,18 @@ async function merge() {
     const batch = writeBatch(db);
     const written = new Set<string>();
     let made = 0, fellBack = 0;
-    // Step 2, cloud model, all groups in parallel; validate in code and never let a report go missing.
-    // If the cloud is unreachable (offline, quota, timeout), a group becomes one incident ranked by code.
-    setStatus(`Merging ${groups.length} group(s) in the cloud…`);
-    const cloud = await Promise.all(groups.map((g) => mergeGroup(JSON.stringify(g.map((r) => ({
+    // Step 2, cloud model: ONE request for all groups (the free tier allows 5 requests/minute per model);
+    // validate in code and never let a report go missing. If the cloud is unreachable (offline, quota,
+    // timeout), each group becomes one incident ranked by code.
+    setStatus(`Merging ${open.length} reports (${groups.length} area groups) in the cloud…`);
+    const cloud = await mergeGroups(JSON.stringify(groups.map((g, n) => ({ group: n + 1, reports: g.map((r) => ({
       id: r.id, minutes_ago: Math.round((Date.now() - r.createdAt) / 60_000), people: r.people, injured: r.injured,
       critical: r.critical, trapped: r.trapped, hazards: r.hazards, needs: r.needs, note: r.note,
       triage: r.triageSummary, photo_tags: r.photoTags,
-    })))).catch((e) => (console.warn("Cloud merge failed:", e), null))));
-    for (const [n, g] of groups.entries()) {
+    })) })))).catch((e) => (console.warn("Cloud merge failed:", e), null));
+    for (const g of groups) {
       const ids = new Set(g.map((r) => r.id));
-      const fromCloud = cloud[n];
+      const fromCloud = cloud?.filter((m) => m.report_ids.some((id) => ids.has(id)));
       if (!fromCloud) fellBack++;
       const merged: MergedIncident[] = (fromCloud ?? [fallbackGroup(g)])
         .map((m) => ({ ...m, report_ids: [...new Set(m.report_ids.filter((id) => ids.has(id)))] }))
