@@ -1,0 +1,30 @@
+<template>
+  <style>
+    #root { position: absolute; inset: 0; background: #111315; font-family: Inter, sans-serif; color: #F2EFE8; }
+    #outro-quote { position: absolute; left: 192px; right: 192px; top: 330px; font-size: 88px; font-weight: 900; letter-spacing: -2px; line-height: 1.1; }
+    #outro-quote span { color: #FF5A4E; }
+    #outro-mark { position: absolute; left: 0; right: 0; top: 300px; text-align: center; font-size: 200px; font-weight: 900; letter-spacing: -8px; line-height: 1; }
+    #outro-mark span { color: #FF5A4E; }
+    #outro-links { position: absolute; left: 0; right: 0; top: 580px; display: flex; flex-direction: column; align-items: center; gap: 18px; font-size: 44px; color: #B9BEC6; }
+    #outro-tag { position: absolute; left: 0; right: 0; top: 820px; text-align: center; font-size: 30px; letter-spacing: 5px; color: #8A9099; }
+  </style>
+  <div id="root" data-composition-id="outro" data-width="1920" data-height="1080">
+    <h1 id="outro-quote" class="clip" data-start="0" data-duration="6.8" data-track-index="1">Cloud AI fails exactly when you need it most. <span>Blackout is built for the moment the network dies.</span></h1>
+    <div id="outro-end" class="clip" data-start="6.8" data-duration="3.7" data-track-index="1">
+      <h1 id="outro-mark">Blackout<span>.</span></h1>
+      <div id="outro-links">
+        <p id="outro-l1">blackout-a0bf5.web.app</p>
+        <p id="outro-l2">github.com/Abrar5510/blackout</p>
+      </div>
+      <p id="outro-tag">#BUILDHYBRIDAI 2026 · ANDROID + WEB</p>
+    </div>
+  </div>
+  <script>
+    const tl = gsap.timeline({ paused: true });
+    tl.fromTo("#outro-quote", { opacity: 0, y: 30 }, { opacity: 1, y: 0, duration: 0.6, ease: "power3.out" }, 0.2);
+    tl.fromTo("#outro-mark", { opacity: 0, scale: 0.94 }, { opacity: 1, scale: 1, duration: 0.6, ease: "power3.out" }, 6.9);
+    tl.fromTo("#outro-links", { opacity: 0, y: 20 }, { opacity: 1, y: 0, duration: 0.5, ease: "power3.out" }, 7.4);
+    tl.fromTo("#outro-tag", { opacity: 0 }, { opacity: 1, duration: 0.5 }, 7.8);
+    window.__timelines["outro"] = tl;
+  </script>
+</template>

@@ -1,0 +1,44 @@
+<template>
+  <style>
+    #root { position: absolute; inset: 0; background: #F2EFE8; font-family: Inter, sans-serif; color: #111315; }
+    #tech-eyebrow { position: absolute; left: 192px; top: 130px; font-size: 30px; font-weight: 700; letter-spacing: 5px; color: #C8352B; }
+    #tech-grid { position: absolute; left: 192px; right: 192px; top: 200px; display: grid; grid-template-columns: 1fr 1fr; gap: 28px; }
+    .tech-card { background: #E4E0D6; border-radius: 24px; padding: 34px 40px; display: flex; flex-direction: column; gap: 10px; }
+    .tech-mode { font-family: "JetBrains Mono", monospace; font-size: 36px; font-weight: 700; color: #C8352B; }
+    .tech-what { font-size: 34px; color: #4A4F57; }
+    #tech-row { position: absolute; left: 192px; right: 192px; top: 690px; display: flex; gap: 24px; }
+    .tech-chip { flex: 1; text-align: center; font-size: 34px; font-weight: 700; padding: 26px 10px; border-radius: 18px; background: #111315; color: #F2EFE8; }
+    #tech-foot { position: absolute; left: 192px; right: 192px; top: 860px; display: flex; justify-content: space-between; font-size: 38px; font-weight: 700; }
+    #tech-foot span { color: #C8352B; }
+  </style>
+  <div id="root" data-composition-id="tech" data-width="1920" data-height="1080">
+    <p id="tech-eyebrow" class="clip" data-start="0" data-duration="13.5" data-track-index="1">UNDER THE HOOD</p>
+    <div id="tech-grid" class="clip" data-start="0" data-duration="13.5" data-track-index="1">
+      <div id="tech-m1" class="tech-card"><p class="tech-mode">ONLY_ON_DEVICE</p><p class="tech-what">Triage · SOS note</p></div>
+      <div id="tech-m2" class="tech-card"><p class="tech-mode">PREFER_ON_DEVICE</p><p class="tech-what">Photo → hazard tags</p></div>
+      <div id="tech-m3" class="tech-card"><p class="tech-mode">PREFER_IN_CLOUD</p><p class="tech-what">Help chat · situation brief</p></div>
+      <div id="tech-m4" class="tech-card"><p class="tech-mode">ONLY_IN_CLOUD</p><p class="tech-what">Merge + rank reports</p></div>
+    </div>
+    <div id="tech-row" class="clip" data-start="0" data-duration="13.5" data-track-index="2">
+      <p id="tech-c1" class="tech-chip">App Check</p>
+      <p id="tech-c2" class="tech-chip">Firestore</p>
+      <p id="tech-c3" class="tech-chip">Authentication</p>
+      <p id="tech-c4" class="tech-chip">Remote Config</p>
+    </div>
+    <div id="tech-foot" class="clip" data-start="0" data-duration="13.5" data-track-index="3">
+      <p id="tech-f1">Low battery <span>→</span> Nano 4 Fast</p>
+      <p id="tech-f2">No backend server</p>
+    </div>
+  </div>
+  <script>
+    const tl = gsap.timeline({ paused: true });
+    tl.fromTo("#tech-eyebrow", { opacity: 0 }, { opacity: 1, duration: 0.4 }, 0.1);
+    ["#tech-m1", "#tech-m2", "#tech-m3", "#tech-m4"].forEach((m, i) =>
+      tl.fromTo(m, { opacity: 0, y: 30 }, { opacity: 1, y: 0, duration: 0.45, ease: "power3.out" }, 0.4 + i * 0.25));
+    ["#tech-c1", "#tech-c2", "#tech-c3", "#tech-c4"].forEach((c, i) =>
+      tl.fromTo(c, { opacity: 0, y: 30 }, { opacity: 1, y: 0, duration: 0.4, ease: "power3.out" }, 3.4 + i * 0.5));
+    tl.fromTo("#tech-f1", { opacity: 0, y: 20 }, { opacity: 1, y: 0, duration: 0.45, ease: "power3.out" }, 6.6);
+    tl.fromTo("#tech-f2", { opacity: 0, y: 20 }, { opacity: 1, y: 0, duration: 0.45, ease: "power3.out" }, 10.6);
+    window.__timelines["tech"] = tl;
+  </script>
+</template>

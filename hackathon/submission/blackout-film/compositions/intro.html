@@ -1,0 +1,47 @@
+<template>
+  <style>
+    #root { position: absolute; inset: 0; background: #111315; font-family: Inter, sans-serif; color: #F2EFE8; }
+    #intro-mark { position: absolute; left: 0; right: 0; top: 330px; text-align: center; font-size: 240px; font-weight: 900; letter-spacing: -10px; line-height: 1; }
+    #intro-mark span { color: #FF5A4E; }
+    #intro-sub { position: absolute; left: 0; right: 0; top: 640px; text-align: center; font-size: 48px; color: #B9BEC6; }
+    #intro-split { position: absolute; left: 192px; right: 192px; top: 190px; display: flex; gap: 64px; }
+    .intro-col { flex: 1; background: #1C1F23; border-radius: 28px; padding: 56px; display: flex; flex-direction: column; gap: 22px; }
+    .intro-pill { align-self: flex-start; font-size: 30px; font-weight: 700; padding: 10px 26px; border-radius: 999px; letter-spacing: 2px; }
+    #intro-p1 { background: #1F3B2A; color: #6FCF8E; }
+    #intro-p2 { background: #1E2B45; color: #8FB4FF; }
+    .intro-h { font-size: 72px; font-weight: 900; letter-spacing: -2px; line-height: 1.05; }
+    .intro-t { font-size: 40px; color: #B9BEC6; line-height: 1.35; }
+    #intro-foot { position: absolute; left: 0; right: 0; top: 820px; text-align: center; font-size: 52px; font-weight: 700; }
+    #intro-foot span { color: #FF5A4E; }
+  </style>
+  <div id="root" data-composition-id="intro" data-width="1920" data-height="1080">
+    <div id="intro-title" class="clip" data-start="0" data-duration="5.2" data-track-index="1">
+      <h1 id="intro-mark">Blackout<span>.</span></h1>
+      <p id="intro-sub">An emergency companion for survivors and community responders</p>
+    </div>
+    <div id="intro-two" class="clip" data-start="5.2" data-duration="11.3" data-track-index="1">
+      <div id="intro-split">
+        <div id="intro-c1" class="intro-col">
+          <p id="intro-p1" class="intro-pill">ON-DEVICE</p>
+          <p class="intro-h">The phone’s own model</p>
+          <p class="intro-t">Keeps guiding people with zero signal.</p>
+        </div>
+        <div id="intro-c2" class="intro-col">
+          <p id="intro-p2" class="intro-pill">IN THE CLOUD</p>
+          <p class="intro-h">Gemini in the cloud</p>
+          <p class="intro-t">Takes over when the network comes back.</p>
+        </div>
+      </div>
+      <p id="intro-foot">Firebase AI Logic <span>·</span> hybrid inference</p>
+    </div>
+  </div>
+  <script>
+    const tl = gsap.timeline({ paused: true });
+    tl.fromTo("#intro-mark", { opacity: 0, scale: 0.94 }, { opacity: 1, scale: 1, duration: 0.6, ease: "power3.out" }, 0.2);
+    tl.fromTo("#intro-sub", { opacity: 0, y: 20 }, { opacity: 1, y: 0, duration: 0.5, ease: "power3.out" }, 1.4);
+    tl.fromTo("#intro-c1", { opacity: 0, x: -60 }, { opacity: 1, x: 0, duration: 0.55, ease: "power3.out" }, 5.4);
+    tl.fromTo("#intro-c2", { opacity: 0, x: 60 }, { opacity: 1, x: 0, duration: 0.55, ease: "power3.out" }, 9.0);
+    tl.fromTo("#intro-foot", { opacity: 0, y: 20 }, { opacity: 1, y: 0, duration: 0.5, ease: "power3.out" }, 3.6 + 2.2);
+    window.__timelines["intro"] = tl;
+  </script>
+</template>

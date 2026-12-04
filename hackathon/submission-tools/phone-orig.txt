@@ -1,0 +1,6 @@
+wifi=1
+data=0
+dnd=0
+location_fine=granted
+location_coarse=granted
+stay_on=0

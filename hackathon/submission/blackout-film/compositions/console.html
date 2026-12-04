@@ -1,0 +1,59 @@
+<template>
+  <style>
+    #root { position: absolute; inset: 0; background: #111315; font-family: Inter, sans-serif; color: #F2EFE8; overflow: hidden; }
+    #con-main { position: absolute; left: 0; top: 0; width: 1920px; height: 1080px; transform-origin: 100% 25%; }
+    #con-vid { position: absolute; left: 0; top: 0; width: 1920px; height: 1080px; object-fit: contain; }
+    .con-call { position: absolute; left: 96px; bottom: 96px; max-width: 760px; background: rgba(17,19,21,0.92); border-radius: 22px; padding: 26px 34px; box-shadow: 0 20px 60px rgba(0,0,0,0.5); }
+    .con-eyebrow { font-size: 28px; font-weight: 700; letter-spacing: 4px; color: #FF5A4E; margin-bottom: 10px; }
+    .con-text { font-size: 44px; font-weight: 800; letter-spacing: -1px; line-height: 1.15; }
+    .con-mode { display: inline-block; margin-top: 14px; font-family: "JetBrains Mono", monospace; font-size: 28px; font-weight: 700; padding: 6px 18px; border-radius: 999px; background: #1E2B45; color: #8FB4FF; }
+    #con-split { position: absolute; inset: 0; background: #111315; }
+    #con-avid { position: absolute; left: 96px; top: 150px; width: 1216px; height: 684px; border-radius: 18px; object-fit: cover; box-shadow: 0 0 0 2px #2A2D32; }
+    #con-pvid { position: absolute; left: 1408px; top: 88px; width: 384px; height: 832px; border-radius: 40px; object-fit: cover; box-shadow: 0 0 0 10px #050505, 0 0 0 12px #2A2D32; }
+    .con-label { position: absolute; font-size: 30px; font-weight: 700; color: #B9BEC6; }
+    #con-l1 { left: 96px; top: 860px; }
+    #con-l2 { left: 1400px; top: 970px; width: 400px; text-align: center; }
+  </style>
+  <div id="root" data-composition-id="console" data-width="1920" data-height="1080">
+    <div id="con-main">
+      <video id="con-vid" class="clip" src="assets/video/console-cut.mp4" data-start="0" data-duration="30.2" data-track-index="1" muted playsinline></video>
+    </div>
+    <div id="con-c1" class="con-call clip" data-start="0.4" data-duration="6.6" data-track-index="2">
+      <p class="con-eyebrow">RESPONDER CONSOLE · LIVE</p>
+      <p class="con-text">9 demo reports in 3 languages, plus the one from the phone.</p>
+    </div>
+    <div id="con-c2" class="con-call clip" data-start="7" data-duration="6" data-track-index="2">
+      <p class="con-eyebrow">MERGE + RANK</p>
+      <p class="con-text">Grouped by distance and time, then one Gemini request.</p>
+      <p class="con-mode">ONLY_IN_CLOUD</p>
+    </div>
+    <div id="con-c3" class="con-call clip" data-start="13" data-duration="6" data-track-index="2">
+      <p class="con-eyebrow">RESULT</p>
+      <p class="con-text">10 reports → 6 ranked incidents, translated, with priority reasons.</p>
+    </div>
+    <div id="con-c4" class="con-call clip" data-start="19.2" data-duration="11" data-track-index="2">
+      <p class="con-eyebrow">SITUATION BRIEF</p>
+      <p class="con-text">Cloud when online; Chrome’s built-in model if the post loses its link.</p>
+      <p class="con-mode">PREFER_IN_CLOUD</p>
+    </div>
+    <div id="con-split" class="clip" data-start="30.2" data-duration="6.8" data-track-index="3">
+      <p id="con-l1" class="con-label">Coordinator assigns the phone’s incident…</p>
+      <p id="con-l2" class="con-label">…the survivor’s phone shows ASSIGNED</p>
+    </div>
+    <video id="con-avid" class="clip" src="assets/video/assign-console.mp4" data-start="30.2" data-duration="6.5" data-track-index="4" muted playsinline style="z-index:5"></video>
+    <video id="con-pvid" class="clip" src="assets/video/assign-phone.mp4" data-start="30.2" data-duration="6.5" data-track-index="5" muted playsinline style="z-index:5"></video>
+  </div>
+  <script>
+    const tl = gsap.timeline({ paused: true });
+    tl.set("#con-main", { scale: 1, opacity: 0 }, 0);
+    tl.to("#con-main", { opacity: 1, duration: 0.4 }, 0);
+    tl.to("#con-main", { scale: 1.45, duration: 0.6, ease: "power2.inOut" }, 12.6);
+    tl.to("#con-main", { scale: 1.0, duration: 0.6, ease: "power2.inOut" }, 19.0);
+    tl.to("#con-main", { scale: 1.5, duration: 0.6, ease: "power2.inOut" }, 22.9);
+    ["#con-c1", "#con-c2", "#con-c3", "#con-c4"].forEach((c, i) =>
+      tl.fromTo(c, { opacity: 0, y: 24 }, { opacity: 1, y: 0, duration: 0.4, ease: "power3.out" }, [0.4, 7, 13, 19.2][i]));
+        tl.fromTo("#con-l1", { opacity: 0 }, { opacity: 1, duration: 0.4 }, 30.6);
+    tl.fromTo("#con-l2", { opacity: 0 }, { opacity: 1, duration: 0.4 }, 33.0);
+    window.__timelines["console"] = tl;
+  </script>
+</template>

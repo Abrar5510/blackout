@@ -1,0 +1,65 @@
+<template>
+  <style>
+    #root { position: absolute; inset: 0; background: #111315; font-family: Inter, sans-serif; color: #F2EFE8; }
+    #phone-frame { position: absolute; left: 1250px; top: 66px; width: 438px; height: 948px; border-radius: 52px; background: #050505; padding: 9px; box-shadow: 0 30px 80px rgba(0,0,0,0.55), 0 0 0 2px #2A2D32; }
+    #phone-vid { position: absolute; left: 9px; top: 9px; width: 420px; height: 910px; border-radius: 44px; object-fit: cover; }
+    .phone-beat { position: absolute; left: 192px; top: 250px; width: 940px; }
+    .phone-eyebrow { font-size: 28px; font-weight: 700; letter-spacing: 5px; color: #FF5A4E; margin-bottom: 26px; }
+    .phone-h { font-size: 76px; font-weight: 900; letter-spacing: -2px; line-height: 1.05; margin-bottom: 30px; }
+    .phone-sub { font-size: 38px; line-height: 1.4; color: #B9BEC6; }
+    .phone-pill { display: inline-block; font-size: 30px; font-weight: 700; padding: 10px 26px; border-radius: 999px; margin-top: 34px; }
+    .phone-red { background: #B71C1C; color: #F2EFE8; }
+    .phone-grey { background: #2B2E33; color: #D5D8DC; font-family: "JetBrains Mono", monospace; }
+    .phone-green { background: #1F3B2A; color: #6FCF8E; }
+    .phone-speed { position: absolute; left: 1250px; top: 1022px; width: 438px; text-align: center; font-size: 28px; color: #8A9099; }
+    #phone-packet { font-family: "JetBrains Mono", monospace; font-size: 28px; line-height: 1.45; color: #F2EFE8; background: #1C1F23; border-radius: 16px; padding: 22px 26px; margin-top: 34px; }
+  </style>
+  <div id="root" data-composition-id="phone" data-width="1920" data-height="1080">
+    <div id="phone-frame">
+      <video id="phone-vid" class="clip" src="assets/video/phone-cut.mp4" data-start="0" data-duration="53.5" data-track-index="1" muted playsinline></video>
+    </div>
+    <div id="phone-b1" class="phone-beat clip" data-start="0" data-duration="9" data-track-index="2">
+      <p class="phone-eyebrow">REAL PHONE · GALAXY S24 FE</p>
+      <h2 class="phone-h">Wi-Fi and mobile data off.</h2>
+      <p class="phone-sub">The banner turns red the moment the network drops.</p>
+      <p id="phone-b1p" class="phone-pill phone-red">No network: on-device AI only</p>
+    </div>
+    <div id="phone-b2" class="phone-beat clip" data-start="9" data-duration="15" data-track-index="2">
+      <p class="phone-eyebrow">GUIDED TRIAGE</p>
+      <h2 class="phone-h">Big-button questions. No signal needed.</h2>
+      <p class="phone-sub">This phone has no Gemini Nano, so a fixed decision tree takes over, and the badge says “Offline rules”.</p>
+      <p id="phone-b2p" class="phone-pill phone-grey">ONLY_ON_DEVICE</p>
+    </div>
+    <p id="phone-s2" class="phone-speed clip" data-start="9" data-duration="15" data-track-index="3">2× speed</p>
+    <div id="phone-b3" class="phone-beat clip" data-start="24" data-duration="7.5" data-track-index="2">
+      <p class="phone-eyebrow">VERIFIED FIRST AID</p>
+      <h2 class="phone-h">Critical: severe bleeding.</h2>
+      <p class="phone-sub">The answers pick a cited first-aid card. The model chooses the card; it never writes medical steps.</p>
+    </div>
+    <div id="phone-b4" class="phone-beat clip" data-start="31.5" data-duration="15.5" data-track-index="2">
+      <p class="phone-eyebrow">SOS PACKET</p>
+      <h2 class="phone-h">114 of 160 characters.</h2>
+      <p class="phone-sub">One text message, or a QR code that a neighbour with signal can scan and relay.</p>
+      <p id="phone-packet">BLK1 #0F4D … P1 I1(1C) T0 N:MED<br>"Neighbour bleeding from leg, ground floor, blue door"</p>
+    </div>
+    <p id="phone-s4" class="phone-speed clip" data-start="31.5" data-duration="6" data-track-index="3">3× speed</p>
+    <div id="phone-b5" class="phone-beat clip" data-start="47" data-duration="6.5" data-track-index="2">
+      <p class="phone-eyebrow">BACK ONLINE</p>
+      <h2 class="phone-h">Synced on its own.</h2>
+      <p class="phone-sub">Firestore’s offline queue delivers the report the moment the network returns.</p>
+      <p id="phone-b5p" class="phone-pill phone-green">RECEIVED</p>
+    </div>
+  </div>
+  <script>
+    const tl = gsap.timeline({ paused: true });
+    tl.fromTo("#phone-frame", { opacity: 0, y: 40 }, { opacity: 1, y: 0, duration: 0.6, ease: "power3.out" }, 0);
+    tl.fromTo("#phone-frame", { scale: 1 }, { scale: 1.04, duration: 52, ease: "none" }, 0.6);
+    const beat = (id, t) => tl.fromTo(id, { opacity: 0, x: -40 }, { opacity: 1, x: 0, duration: 0.5, ease: "power3.out" }, t);
+    beat("#phone-b1", 0.2); beat("#phone-b2", 9.1); beat("#phone-b3", 24.1); beat("#phone-b4", 31.6); beat("#phone-b5", 47.1);
+    tl.fromTo("#phone-b1p", { opacity: 0, scale: 0.9 }, { opacity: 1, scale: 1, duration: 0.35, ease: "back.out(2)" }, 4.6);
+    tl.fromTo("#phone-b2p", { opacity: 0, scale: 0.9 }, { opacity: 1, scale: 1, duration: 0.35, ease: "back.out(2)" }, 12.5);
+    tl.fromTo("#phone-packet", { opacity: 0, y: 20 }, { opacity: 1, y: 0, duration: 0.45, ease: "power3.out" }, 38.0);
+    tl.fromTo("#phone-b5p", { opacity: 0, scale: 0.9 }, { opacity: 1, scale: 1, duration: 0.35, ease: "back.out(2)" }, 51.2);
+    window.__timelines["phone"] = tl;
+  </script>
+</template>

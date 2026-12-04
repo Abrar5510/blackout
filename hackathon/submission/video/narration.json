@@ -1,0 +1,14 @@
+[
+ ["v01","When an earthquake or a flood hits, the cell network is the first thing to fail. And every AI assistant fails with it, right when people need help most."],
+ ["v02","Blackout is an emergency companion for survivors and community responders. It's built on Firebase AI Logic hybrid inference. The phone's own model keeps helping with zero signal, and Gemini in the cloud takes over when the network comes back."],
+ ["v03","This is a real Galaxy S24 F E, with Wi-Fi and mobile data switched off. The banner says it: on-device AI only."],
+ ["v04","I tap, I need help. Triage asks a few big-button questions. It runs only on device. This phone has no Gemini Nano, so the same flow falls back to a built-in decision tree, and the badge says so. It never stops working."],
+ ["v05","The answers pick a verified, cited first-aid card. The model chooses the card. It never writes medical steps."],
+ ["v06","Then Blackout builds an S O S packet under a hundred and sixty characters: people, injuries, hazards, needs and location. It goes out as one text message, or as a QR code that any neighbour with signal can scan and relay."],
+ ["v07","The report waits in Firestore's offline queue. When the network comes back, it syncs on its own."],
+ ["v08","On the responder console, reports pour in. Duplicates, vague messages, three languages. Code groups them by distance and time. Then one cloud request to Gemini merges the duplicates, translates them, and ranks them. Nine reports become six ranked incidents, in about seven seconds."],
+ ["v09","The situation brief prefers the cloud, with Chrome's built-in model as the fallback if the command post loses its link. Every result carries a badge showing where its AI ran."],
+ ["v10","The coordinator assigns an incident, and seconds later, the survivor's phone shows: assigned."],
+ ["v11","Under the hood: all four inference modes, App Check, Firestore, Authentication, and Remote Config, which also switches the phone to Nano Fast when the battery runs low. No backend server."],
+ ["v12","Cloud AI fails exactly when you need it most. Blackout is built for the moment the network dies."]
+]
